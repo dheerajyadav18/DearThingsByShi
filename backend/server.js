@@ -49,7 +49,7 @@ app.post('/api/products', upload.single('image'), async (req, res) => {
       price: Number(req.body.price || 0),
       description: String(req.body.description || ''),
       category: String(req.body.category || 'Magnetic'),
-      image: req.file ? `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}` : '/assets/paarth.JPG',
+      image: req.file ? `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}` : '/assets/paarth.jpg',
       badge: 'New'
     };
 
