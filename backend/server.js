@@ -27,14 +27,14 @@ function localProducts() {
     fs.writeFileSync(dataPath, JSON.stringify([{
       _id: 'paarth-1', name: 'Paarth: Words by Krishna', price: 249,
       category: 'Paarth', description: 'A Geeta jar with 69+ shlok slips across seven moods.',
-      image: 'https://ik.imagekit.io/your_imagekit_id/path_to_your_image.jpg', badge: 'Bestseller'
+      image: '/assets/paarth.jpg', badge: 'Bestseller'
     }], null, 2));
   }
   return JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 }
 
 async function getProducts() {
-  if (Product) return (await Product.find().sort({ _id: -1 })).map(product => ({ _id: product._id.toString(), name: product.name, price: product.price, description: product.description, category: product.category, image: product.image, badge: product.badge }));
+  if (Product) return (await Product.find().sort({ _id: -1 })).map(product => ({ _id: product._id.toString(), name: product.name, price: product.price, description: product.description, category: product.category, image: !product.image || product.image.includes('your_imagekit_id') || product.image.endsWith('/paarth.JPG') ? '/assets/paarth.jpg' : product.image, badge: product.badge }));
   return localProducts();
 }
 

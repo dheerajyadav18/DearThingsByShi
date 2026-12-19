@@ -3,7 +3,7 @@ const API_BASE = window.DEAR_THINGS_API_URL || '';
 const fallbackProducts = [{
   _id: 'paarth-1', name: 'Paarth: Words by Krishna', price: 249,
   category: 'Paarth', description: 'A Geeta jar with 69+ shlok slips across seven moods.',
-  badge: 'Bestseller', image: 'assets/paarth-placeholder.jpg'
+  badge: 'Bestseller', image: 'assets/paarth.jpg'
 }];
 
 const moods = {
@@ -33,11 +33,11 @@ async function getProducts() {
 
 function productCard(product) {
   const category = product.category || 'Magnetic';
-  const image = product.image || 'assets/paarth-placeholder.jpg';
+  const image = resolveProductImage(product.image);
   const description = product.description || 'Thoughtfully made by Dear Things.';
   return `<article class="product-card" data-category="${category}">
     <div class="product-image-wrap">
-      <img src="${image}" alt="${product.name}" onerror="this.src='assets/paarth-placeholder.jpg'">
+      <img src="${image}" alt="${product.name}" onerror="this.onerror=null;this.src='${resolveProductImage('assets/paarth.jpg')}'">
       ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
     </div>
     <div class="product-card-body">
@@ -46,6 +46,12 @@ function productCard(product) {
       <div class="product-card-row"><strong>₹${product.price}</strong><button class="order-btn" data-name="${product.name}" aria-label="Order ${product.name} on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>Order on Instagram</span></button></div>
     </div>
   </article>`;
+}
+
+function resolveProductImage(image) {
+  if (!image) return 'assets/paarth.jpg';
+  if (image.startsWith('/')) return `${API_BASE}${image}`;
+  return image;
 }
 
 async function renderProducts(filter = 'all') {
@@ -107,7 +113,10 @@ async function initializeHeroProduct() {
   const heroImage = document.getElementById('heroProductImage');
   const heroPrice = document.getElementById('heroPrice');
   const heroCaption = document.querySelector('.hero-card-caption span');
-  if (heroImage) heroImage.src = first.image || 'assets/logo.png';
+  if (heroImage) {
+    heroImage.src = resolveProductImage(first.image);
+    heroImage.onerror = () => { heroImage.onerror = null; heroImage.src = resolveProductImage('assets/paarth.jpg'); };
+  }
   if (heroCaption) heroCaption.textContent = first.name;
   if (heroPrice) heroPrice.textContent = `₹${first.price}`;
 }
