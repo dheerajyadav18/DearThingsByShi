@@ -35,7 +35,7 @@
       document.getElementById('totalCount').textContent=products.length;
       document.getElementById('categoryCount').textContent=new Set(products.map(p=>p.category)).size;
       const list=document.getElementById('productList');
-      list.innerHTML=products.map(p=>`<div class="product-row"><img src="${p.image||'assets/paarth-placeholder.jpg'}" alt=""><div><strong>${p.name}</strong><span>${p.category} · ₹${p.price}</span></div><button class="delete" data-id="${p._id}">Delete</button></div>`).join('');
+      list.innerHTML=products.map(p=>`<div class="product-row"><img src="${p.image||'assets/paarth.jpg'}" alt=""><div><strong>${p.name}</strong><span>${p.category} · ₹${p.price}</span></div><button class="delete" data-id="${p._id}">Delete</button></div>`).join('');
       document.querySelectorAll('.delete').forEach(btn=>btn.onclick=async()=>{if(!confirm('Delete this product?'))return;try{await fetch(`${API_BASE}/api/products/${btn.dataset.id}`,{method:'DELETE'});await loadProducts();}catch(error){document.getElementById('status').textContent='The server is unavailable. Please try again.';}});
     }
 
