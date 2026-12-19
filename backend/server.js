@@ -34,7 +34,17 @@ function localProducts() {
 }
 
 async function getProducts() {
-  if (Product) return (await Product.find().sort({ _id: -1 })).map(product => ({ _id: product._id.toString(), name: product.name, price: product.price, description: product.description, category: product.category, image: !product.image || product.image.includes('your_imagekit_id') || product.image.endsWith('/paarth.JPG') ? '/assets/paarth.jpg' : product.image, badge: product.badge }));
+  if (Product) {
+    let records = await Product.find().sort({ _id: -1 });
+    if (!records.length) {
+      records = [await Product.create({
+        name: 'Paarth: Words by Krishna', price: 249, category: 'Paarth',
+        description: 'A Geeta jar with 69+ shlok slips across seven moods.',
+        image: '/assets/paarth.jpg', badge: 'Bestseller'
+      })];
+    }
+    return records.map(product => ({ _id: product._id.toString(), name: product.name, price: product.price, description: product.description, category: product.category, image: !product.image || product.image.includes('your_imagekit_id') || product.image.endsWith('/paarth.JPG') ? '/assets/paarth.jpg' : product.image, badge: product.badge }));
+  }
   return localProducts();
 }
 
