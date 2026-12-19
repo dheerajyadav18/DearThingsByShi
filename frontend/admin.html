@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dear Things — Store Dashboard</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+ 
+  <script src="config.js"></script>
+  <style>
+    :root{--teal:#417A74;--teal-dark:#315f5a;--cream:#f4f6f3;--ink:#172724}*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.sidebar{background:#183e39;color:white;padding:28px 22px}.brand{display:flex;align-items:center;gap:10px;margin-bottom:44px}.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}.brand strong{display:block;font-family:'Playfair Display',serif}.brand small{font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:#b6cdc8}.nav-item{display:block;border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.09);font-size:13px}.main{padding:34px 42px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.topbar h1{font-family:'Playfair Display',serif;margin:0;font-size:34px}.topbar a{color:var(--teal);font-size:13px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}.stat{background:white;border:1px solid rgba(65,122,116,.10);border-radius:16px;padding:20px}.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#77847f}.stat strong{display:block;font-size:26px;margin-top:8px}.panel{background:white;border-radius:18px;border:1px solid rgba(65,122,116,.10);padding:24px;margin-bottom:18px}.panel h2{font-size:18px;margin:0 0 20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field.full{grid-column:span 2}.field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.10em;font-weight:700;margin:0 0 7px}.field input,.field textarea,.field select{width:100%;border:1px solid #dde5e1;border-radius:10px;padding:12px 13px;background:#fbfcfb;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal)}.field textarea{min-height:90px;resize:vertical}.submit{margin-top:16px;border:0;border-radius:100px;background:var(--teal);color:white;height:48px;padding:0 22px;font-weight:700;cursor:pointer}.product-list{display:grid;gap:10px}.product-row{display:grid;grid-template-columns:58px 1fr auto auto;gap:14px;align-items:center;border:1px solid #edf1ef;border-radius:12px;padding:8px}.product-row img{width:58px;height:58px;object-fit:cover;border-radius:8px}.product-row strong{display:block}.product-row span{font-size:12px;color:#7b8582}.delete{border:0;background:#fff1ee;color:#b45d50;border-radius:100px;padding:9px 12px;cursor:pointer;font-size:12px}.status{height:22px;font-size:12px;color:var(--teal);margin-top:8px}@media(max-width:780px){.shell{display:block}.sidebar{min-height:auto}.nav-item{width:max-content}.main{padding:24px 16px}.stats{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.topbar h1{font-size:28px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar"><div class="brand"><img src="assets/logo.png" alt=""><div><strong>Dear Things</strong><small>by Shi</small></div></div><span class="nav-item">◉ &nbsp; Product dashboard</span></aside>
+    <main class="main">
+      <div class="topbar"><h1>Products</h1><a href="index.html">View website ↗</a></div>
+      <div class="stats"><div class="stat"><span>Total products</span><strong id="totalCount">1</strong></div><div class="stat"><span>Categories</span><strong id="categoryCount">1</strong></div><div class="stat"><span>Brand</span><strong>Dear Things</strong></div></div>
+      <section class="panel"><h2>Add a product</h2><form id="productForm"><div class="form-grid"><div class="field"><label>Product name</label><input id="name" required placeholder="e.g. Harry Potter Bookmark Set"></div><div class="field"><label>Price (₹)</label><input id="price" type="number" min="1" required placeholder="199"></div><div class="field"><label>Category</label><select id="category"><option>Magnetic</option><option>Customized</option><option>Paarth</option><option>Books</option><option value="__other">Add new category</option></select></div><div class="field"><label>New category name</label><input id="customCategory" placeholder="e.g. Seasonal Gifts" disabled></div><div class="field"><label>Product image</label><input id="image" type="file" accept="image/*" required></div><div class="field full"><label>Description</label><textarea id="description" placeholder="Write a short product description"></textarea></div></div><button class="submit" type="submit">Add product</button><div class="status" id="status"></div></form></section>
+      <section class="panel"><h2>Current collection</h2><div class="product-list" id="productList"></div></section>
+    </main>
+  </div>
+  <script>
+    const API_BASE=window.DEAR_THINGS_API_URL||'';
+    const defaultProducts=[{_id:'paarth-1',name:'Paarth: Words by Krishna',price:249,category:'Paarth',description:'A Geeta jar with 69+ shlok slips across seven moods.',image:'assets/paarth.JPG',badge:'Bestseller'}];
+    let products=[...defaultProducts];
+
+    async function loadProducts(){
+      try{const response=await fetch(`${API_BASE}/api/products`);if(response.ok){products=await response.json();}}catch(error){}
+      render();
+    }
+
+    function render(){
+      document.getElementById('totalCount').textContent=products.length;
+      document.getElementById('categoryCount').textContent=new Set(products.map(p=>p.category)).size;
+      const list=document.getElementById('productList');
+      list.innerHTML=products.map(p=>`<div class="product-row"><img src="${p.image||'assets/paarth-placeholder.jpg'}" alt=""><div><strong>${p.name}</strong><span>${p.category} · ₹${p.price}</span></div><button class="delete" data-id="${p._id}">Delete</button></div>`).join('');
+      document.querySelectorAll('.delete').forEach(btn=>btn.onclick=async()=>{if(!confirm('Delete this product?'))return;try{await fetch(`${API_BASE}/api/products/${btn.dataset.id}`,{method:'DELETE'});await loadProducts();}catch(error){document.getElementById('status').textContent='The server is unavailable. Please try again.';}});
+    }
+
+    document.getElementById('productForm').onsubmit=async e=>{
+      e.preventDefault();
+      const file=document.getElementById('image').files[0];
+      if(!file)return;
+      if(file.size>3*1024*1024){document.getElementById('status').textContent='Please choose an image under 3 MB.';return}
+      const form=new FormData();
+      form.append('name',document.getElementById('name').value.trim());
+      form.append('price',document.getElementById('price').value);
+      form.append('description',document.getElementById('description').value.trim());
+      const selectedCategory=document.getElementById('category').value;
+      const category=selectedCategory==='__other' ? document.getElementById('customCategory').value.trim() : selectedCategory;
+      if(!category){document.getElementById('status').textContent='Please enter a category name.';return}
+      form.append('category',category);
+      form.append('image',file);
+      const status=document.getElementById('status');
+      status.textContent='Adding product...';
+      try{const response=await fetch(`${API_BASE}/api/products`,{method:'POST',body:form});if(!response.ok)throw new Error('Upload failed');await response.json();e.target.reset();document.getElementById('customCategory').disabled=true;status.textContent='Product added to the collection.';await loadProducts();}
+      catch(error){status.textContent='The server is unavailable. Open the dashboard through the local server.';}
+    };
+
+    document.getElementById('category').onchange=function(){
+      document.getElementById('customCategory').disabled=this.value!=='__other';
+      document.getElementById('customCategory').required=this.value==='__other';
+    };
+
+    loadProducts();
+  </script>
+</body>
+</html>

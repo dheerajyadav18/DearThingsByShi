@@ -1,0 +1,168 @@
+Dear Things: Website Brief for Developer
+Prepared by Dear Things (by Shi). Items marked ✏ need to be filled in before sending.
+1. About the brand
+Name: Dear Things (by Shi), Instagram: @dear_things_
+Tagline: Mindful stationery and thoughtful gifts that make you smile
+Founder: Shivangi
+Started: 28 December last year, now 600+ happy customers
+What we sell: magnetic bookmarks, customized bookmarks, Paarth (a Geeta jar),
+colouring books and story colouring books
+Audience: book lovers, gift buyers, Potterheads and BTS fans, spiritual and Krishna-
+devotee customers, parents buying for kids
+Brand feel: warm, handmade, calm and personal. It should feel like a small brand with a
+face, not a big shop.
+Brand colours: teal and white from the logo, with soft cream as a background ✏
+(send the logo file and exact colour codes)
+2. Goals of the website
+1. Show all products and prices clearly.
+2. Let customers order easily (WhatsApp, Instagram, and checkout if possible).
+3. Make customization simple, with photo upload.
+4. Build trust through reviews, customer photos and the founder's story.
+5. Look different from a standard shop template.
+3. Pages and sections
+Home page (in this order)
+1. Hero: logo, tagline, a short video or slideshow of products, button "Shop Now"
+2. Pick Your Mood (see unique features below)
+3. Shop by category: Magnetic Bookmarks, Customized, Paarth, Colouring Books
+4. Bestsellers: Harry Potter set, Paarth jar, Navratri book ✏
+5. Customize Yours: short explanation with a "Send your photos" button
+6. Gift Finder: "Who is it for?"
+1 / 6\n7. Meet Shivangi: short About preview with photo
+8. 600+ Happy Customers: reviews, WhatsApp chat screenshots and customer photos
+9. How to Order: 3 simple steps plus shipping info
+10. Instagram feed (latest reels or posts)
+11. Footer: contact, social links, shipping policy
+Other pages
+Shop (with filters by category, price and theme)
+Product page (photos, price, set contents, material, add to cart or order on
+WhatsApp)
+Customize page (form with 2 photo upload)
+Paarth page (a story page for the jar)
+About us
+Reviews and gallery
+Shipping and policies
+Contact
+4. Sections that make the website unique
+1. "Pick Your Mood" on the home page. Seven mood buttons (Sad, Love, Anger, Anxious,
+Confusion, Happy, Peace). When a visitor clicks one, a "shlok slip" card opens with a
+short message, then a button "Get the full jar of 69+ shloks." This shows the Paarth
+idea in action and turns visitors into curious buyers.
+2. "Customize Yours" live preview. The customer uploads 2 photos and sees a simple
+preview of how the bookmarks will look in the set (2 from their photos + 1 Dear Things
+design). Add the options of magnetic (₹300) or non-magnetic (₹199).
+3. Gift Finder. Three quick questions (Who is it for? Their interest? Budget?) that
+suggest a product. For example: "Potterhead friend, under ₹200" shows the Harry
+Potter set.
+4. "Made by hand" story strip. A short scroll section showing cutting, pasting and
+packing photos or video, with the line "Every single order packed by hand."
+5. Shivangi's note in the parcel. Show a picture of the handwritten thank-you note that
+goes in every order. It makes the brand feel personal.
+6. Customer wall. A grid of real customers with their bookmarks and gifts, plus
+screenshots of reviews.
+7. Seasonal collections. A section that changes for festivals (Navratri, Diwali, Christmas,
+Raksha Bandhan), so the site always feels current.
+2 / 6\n8. Our Story timeline. A scroll timeline: first post, first order, 100 posts, 600+ customers,
+Dear Things turns 1.
+5. Products and prices
+Materials: laminated paper with high quality magnets for magnetic bookmarks.
+✏ Product photos and sizes will be sent separately.
+Category Product Pieces Price
+Magnetic bookmarks Dear Things Design 3 ₹199
+Magnetic bookmarks Harry Potter 3 ₹199
+Magnetic bookmarks Santa 3 ₹199
+Magnetic bookmarks BTS Signature 3 ₹199
+Magnetic bookmarks Radha Krishna 2 ₹199
+Magnetic bookmarks Flower 5 ₹249
+Magnetic bookmarks Green / Blue / Pink Aesthetic 3 each ₹169
+each
+Customized Customized Magnetic Bookmarks (2
+from your photos + 1 Dear Things
+design)
+3 ₹300
+Bookmarks (non-magnetic,
+laminated paper)
+Rose Set 4 ₹169
+Bookmarks (non-magnetic,
+laminated paper)
+Customized Bookmarks (2 from
+your photos + 1 Dear Things design)
+3 ₹199
+Paarth: Words by Krishna Geeta Jar with 69+ shlok slips in 7
+moods
+1 jar ₹249
+Colouring books (200gsm
+paper)
+Her Life, 30+ pages, free pencil
+colours
+1 ₹249
+Colouring books (200gsm
+paper)
+Story book: Amarkatha, 30+ pages,
+free pencil colours
+1 ₹251
+Colouring books (200gsm
+paper)
+Story book: Navratri, 69+ pages, free
+pencil colours and stickers
+1 ₹349
+3 / 6\n6. Ordering, shipping and payment rules
+Orders can be placed on WhatsApp, Instagram DM and on the website ✏ (decide:
+only an "order on WhatsApp" button, or full checkout with payment)
+Prepaid (advance payment): free shipping
+Cash on Delivery: ₹80 extra (the site should add this automatically at checkout)
+Delivery time: 6 to 10 days
+Customized orders: customer uploads 2 photos
+✏ Payment options (UPI, cards, Razorpay or similar)
+7. Technical requirements
+Mobile-first design (most customers come from Instagram on phones)
+Fast loading, with compressed images
+Easy product management: we should be able to add products, change prices and
+update photos without a developer (for example Shopify, WooCommerce or a similar
+admin panel)
+WhatsApp chat button on every page
+Instagram feed integration
+Photo upload for customization (with a size limit)
+SEO basics: page titles, descriptions and product tags for Google
+Domain and hosting: ✏ (do we already have a domain?)
+Analytics (Google Analytics and Meta Pixel)
+Review and testimonial section that we can edit
+8. What we will provide
+Logo and brand colours
+Product photos and videos
+Product descriptions, prices and sizes
+Founder photo and About text
+Customer reviews and photos
+Social links and contact details ✏
+9. What we need from you
+Estimated timeline and total cost
+4 / 6\nPlatform recommendation (Shopify, WooCommerce or custom)
+A design preview (homepage and product page) before development starts
+Training on how to manage products after launch
+10. About section for the website
+Option 1: Full About page
+Hi, I'm Shivangi, the face behind Dear Things 🤍
+Dear Things began on 28 December as a small idea on my desk. One first post, a few
+designs, and a lot of nervousness.
+Since then, I've spent late nights cutting, pasting and packing every order by hand.
+Every sweet message and review you sent reminded me why I started.
+We make mindful stationery and thoughtful gifts that make you smile: magnetic
+bookmarks for book lovers, Paarth, a Geeta jar full of shloks for every mood, story
+colouring books, and customized gifts made from your own photos.
+Today, 600+ happy customers later, Dear Things is still a small brand with a big heart,
+and everything is still made with care.
+Thank you for being part of our story. Shivangi
+Option 2: Short About for the home page
+Meet Shivangi 🤍 Dear Things started as a small idea on a desk. Today, 600+ happy
+customers later, every bookmark, jar and colouring book is still made and packed by
+hand. Mindful stationery and thoughtful gifts that make you smile. [Read our story]
+Our Promise box (optional)
+Made with care, by hand
+Quality laminated paper and strong magnets
+Free shipping on prepaid orders
+Gifts you can personalise
+Before sending
+1. Fill in the ✏ items (logo, colours, domain, payment choice).
+2. Decide between full online checkout and "Order on WhatsApp." Starting with
+WhatsApp is cheaper and faster, and checkout can be added later.
+5 / 6\n3. Send photos and videos in a shared folder with clear file names.
+6 / 6
